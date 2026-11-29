@@ -34,7 +34,7 @@ These are edited in the pawn's component defaults.
 | --- | --- | --- |
 | `DiscreteRequestRate` | 10 per second | How many grab and release requests the server accepts per second from this player. Minimum 0.1. |
 | `DiscreteRequestBurst` | 10 | Requests allowed in a quick burst before rate limiting applies. Minimum 1. |
-| `TargetSendRate` | 30 Hz | How often grip-target updates are sent to the server. Minimum 1. |
+| `TargetSendRate` | 30 Hz | How often grip-target updates are sent to the server. Minimum 1. The send interval must be shorter than the prop's `InputTimeoutSeconds`. |
 
 ## Request results
 
@@ -57,7 +57,7 @@ If the player releases before the grab result arrives, queue the release and sen
 | `NotHolding` | A release was requested, but this player has no grip on that prop. |
 | `Disabled` | Grabbing (`bAllowGrab`) or throwing (`bAllowThrow`) is turned off, or a throw was requested while the holders can't lift the prop. |
 | `RejectedByGame` | Your `CanGrab` or `ResolveThrow` override returned false. |
-| `InvalidConfiguration` | The carry component's settings are invalid, so it rejects all requests. See [Tuning](Tuning.md#changing-settings-at-runtime). |
+| `InvalidConfiguration` | The prop's carry settings are invalid, the configured holder capacity can never lift the prop, or this pawn's send interval is too long for the prop's input timeout. See [Tuning](Tuning.md#changing-settings-at-runtime). |
 
 ## Coop Carry Component
 
@@ -100,10 +100,10 @@ The carry component has three server-side hooks (`BlueprintNativeEvent`):
 | Hook | Use it to |
 | --- | --- |
 | `bool CanGrab(UCoopInteractorComponent* Interactor) const` | Refuse a grab for game reasons, such as team or inventory. Return false to reject with `RejectedByGame`. The default allows the grab. |
-| `bool ResolveGrip(UCoopInteractorComponent* Interactor, const FVector& RequestedGrip, FTransform& OutGrip) const` | Choose the actual world-space grip for a requested point, for example to snap to a handle. Return false to reject with `InvalidTarget`. The default uses `GripAnchorMode`, `GripSocketNames` and the grip offsets. |
+| `bool ResolveGrip(UCoopInteractorComponent* Interactor, const FVector& RequestedGrip, FTransform& OutGrip) const` | Choose a world-space grip for a requested point, for example to snap to a handle. Return false to reject with `InvalidTarget`. The default uses `GripAnchorMode`, `GripSocketNames` and `GripRotationOffset`. |
 | `bool ResolveThrow(UCoopInteractorComponent* Interactor, float Strength, FVector& OutLinearVelocity, FVector& OutAngularVelocityDegrees) const` | Choose the throw velocity. Return false to reject with `RejectedByGame`. The default uses the throw settings. |
 
-An override replaces the default behavior unless it calls the parent implementation. The server checks every hook result: a resolved grip must still pass the reach, surface and line-of-sight checks, and throw velocities are capped by `MaxThrowSpeedCmPerSecond` and `MaxThrowAngularSpeedDegreesPerSecond`.
+An override replaces the default behavior unless it calls the parent implementation. The server still checks resolved grips for reach, surface proximity and line of sight before applying `GripLocalOffset`, and caps throw velocities by `MaxThrowSpeedCmPerSecond` and `MaxThrowAngularSpeedDegreesPerSecond`.
 
 To override the hooks, subclass `UCoopCarryComponent` in C++. To let designers override them in Blueprint, mark your subclass `Blueprintable` and create a Blueprint from it:
 

@@ -18,14 +18,14 @@ Check the holder count and `CarryState.bIsDriving` separately. The server moves 
 ## A player gets dropped while holding
 
 - **`SetGripTarget` stopped:** a holder who sends no valid target for `InputTimeoutSeconds` is released. Keep calling it every frame while `GetGripEpoch()` is above 0.
-- **Grip pulled too far:** if the target stays more than `MaxGripErrorCm` from the grip point for `SustainedGripErrorSeconds`, the holder is released. This usually means the prop is stuck on geometry while the player keeps moving.
-- **Target out of bounds:** targets beyond `MaxIntentReachCm`, or moving faster than `MaxIntentMoveSpeedCmPerSecond` or `MaxIntentRotationDegreesPerSecond`, are rejected. Keep the target near the camera.
+- **Grip pulled too far:** if the actual grip is beyond `MaxIntentReachCm` from the pawn's view, or the driven prop falls more than `MaxGripErrorCm` behind its target, the holder is released after `SustainedGripErrorSeconds`. Check for geometry blocking the prop.
+- **Target out of bounds:** targets beyond `MaxIntentReachCm` are rejected. The server rate-limits translation relative to the holder's view and limits rotation separately.
 
 ## Throw does nothing
 
 - **`Disabled`:** `bAllowThrow` is off, or the holders can't lift the prop (`bIsDriving` is false).
 - **Prop doesn't fly:** the prop is launched only when the last holder throws. While others are still holding, a throw just releases that player.
-- **Weak throw:** check `MaxThrowSpeedCmPerSecond` and the `ThrowStrength` you pass (0 to 1).
+- **Weak throw:** check `ThrowSpeedCmPerSecond`, the final cap `MaxThrowSpeedCmPerSecond`, and the `ThrowStrength` you pass (0 to 1).
 
 ## The client jitters or rotates backwards
 
@@ -33,7 +33,7 @@ First compare the server's motion with the client's. Make sure exactly one place
 
 ## Every request returns `InvalidConfiguration`
 
-The component's settings failed validation at BeginPlay. Call `ApplySettings` on the server with the same settings and read `OutError` for the reason. See [Changing settings at runtime](Tuning.md#changing-settings-at-runtime).
+Check the settings error at BeginPlay or call `ApplySettings` on the server and read `OutError`. For failed grabs, also check that the maximum holder count can lift the body and that the interactor's send interval is shorter than `InputTimeoutSeconds`. See [Changing settings at runtime](Tuning.md#changing-settings-at-runtime).
 
 ## Runtime settings changes don't show on clients
 

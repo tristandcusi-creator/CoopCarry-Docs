@@ -2,7 +2,7 @@
 
 ## Test multiplayer in the packaged demo
 
-Extract `CoopCarry-Demo-Win64.zip` on each Windows PC. Open PowerShell in the folder that contains `CoopCarryLab.exe`. Neither player needs Unreal Editor, the plugin source, or an encryption key.
+Extract `CoopCarry-Demo-Win64.zip` on each Windows PC. Open PowerShell in the folder that contains `CoopCarryLab.exe`. Neither player needs Unreal Editor or the plugin installed.
 
 1. **Host:** start the demo and wait for the map to load. Keep it running.
    ```powershell
@@ -28,7 +28,7 @@ CoopCarry runs on your project's existing sessions and net driver.
 - **Clients** send requests and grip targets, and see the results through replication. Grip targets are sent unreliably at a limited rate, and the server validates each one. A client can't set the prop's position directly.
 - **Old or replayed input** is rejected, because each grip has its own server-assigned ID (its epoch).
 
-Clients don't simulate held props themselves, so there's no client-side prediction: a held prop responds after a network round trip. Any local hand or animation feedback is up to your project.
+Only the server drives the prop. Clients use Unreal's physics replication and don't predict the effect of their grip input on the prop. If you want immediate local hand or animation feedback, implement it in your project.
 
 ## Project setup
 
