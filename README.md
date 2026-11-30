@@ -8,7 +8,7 @@ These docs cover **CoopCarry 0.1.0** on **Unreal Engine 5.8, Win64**.
 
 | Guide | Covers |
 | --- | --- |
-| [Quick start](docs/quick-start.md) | Installing, setting up a prop and a pawn, and the included demo map. |
+| [Quick start](docs/quick-start.md) | Installing, setting up a prop and a pawn for your project. |
 | [Blueprint and C++ API](docs/BlueprintAPI.md) | Functions, events, result codes, and hooks for your own game rules. |
 | [Tuning](docs/Tuning.md) | Every setting and its default: reach, holders, lift capacity, grips, rotation, throws and handle feel. |
 | [Networking and testing](docs/networking.md) | What the server owns, replication setup, and how to test each server type. |

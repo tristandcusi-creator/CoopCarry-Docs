@@ -2,15 +2,13 @@
 
 ## Test multiplayer in the packaged demo
 
-If your standalone demo includes `Host Game.bat` and `Join Game.bat`, use those instead of the PowerShell commands below. Leave the host address blank to join from the same PC. If the controls bar shows **X Settings**, press **X** to edit the sofa and shared player settings live. Both players see accepted changes; stale edits to the same setting are rejected. The X panel is not part of the Fab plugin.
-
 Extract `CoopCarry-Demo-Win64.zip` on each Windows PC. Open PowerShell in the folder that contains `CoopCarryLab.exe`. Neither player needs Unreal Editor or the plugin installed.
 
 1. **Host:** start the demo and wait for the map to load. Keep it running.
    ```powershell
    .\CoopCarryLab.exe -CoopCarryHost
    ```
-2. **Second player, same LAN:** replace `192.168.1.42` with the host PC’s LAN IPv4 address (run `ipconfig` on the host to find it).
+2. **Second player, same LAN:** replace `192.168.1.42` with the host PC's LAN IPv4 address (run `ipconfig` on the host to find it).
    ```powershell
    .\CoopCarryLab.exe -CoopCarryJoin=192.168.1.42:7777
    ```
@@ -21,7 +19,6 @@ Extract `CoopCarry-Demo-Win64.zip` on each Windows PC. Open PowerShell in the fo
 3. **Try the lift:** stand at opposite ends of the sofa. Aim at it and left-click with one player first: the grip attaches, but the sofa stays down. Left-click with the second player and move together. Right-click to release.
 
 **Test coverage:** a host and a second game instance joined on one Windows PC using this ZIP. Separate-PC LAN and internet play have not been verified with this build.
-
 ## Who owns what
 
 CoopCarry runs on your project's existing sessions and net driver.

@@ -38,32 +38,5 @@ The pawn must replicate and be possessed by the player who grabs. Keep your own 
 
 One player can grab the prop, but it stays down: 30 kg of capacity can't lift 50 kg. When the second player grabs, combined capacity reaches 60 kg and the prop lifts. If either player lets go, the server stops moving it and physics takes over. The other player's grip stays attached.
 
-## Demo map
-
-Have `CoopCarry-Demo-Win64.zip`? [Test multiplayer in the packaged demo](networking.md#test-multiplayer-in-the-packaged-demo) without installing the editor or plugin.
-
-The plugin includes a demo map at `/CoopCarry/Demo/L_SharedCarry`. To find it in the Content Browser, enable **Settings > Show Plugin Content**.
-
-Controls: WASD to move, mouse to look, left click to grab or release, right click to release, F to throw, Q/E to rotate the prop, mouse wheel to change grip distance, Space to jump, R to restart.
-
-The demo pawn reads these input mappings from your project. If your project doesn't define them, add them to `Config/DefaultInput.ini`:
-
-```ini
-[/Script/Engine.InputSettings]
-+ActionMappings=(ActionName="Grab",Key=LeftMouseButton)
-+ActionMappings=(ActionName="Release",Key=RightMouseButton)
-+ActionMappings=(ActionName="Throw",Key=F)
-+ActionMappings=(ActionName="Jump",Key=SpaceBar)
-+ActionMappings=(ActionName="Restart",Key=R)
-+AxisMappings=(AxisName="MoveForward",Scale=1.000000,Key=W)
-+AxisMappings=(AxisName="MoveForward",Scale=-1.000000,Key=S)
-+AxisMappings=(AxisName="MoveRight",Scale=1.000000,Key=D)
-+AxisMappings=(AxisName="MoveRight",Scale=-1.000000,Key=A)
-+AxisMappings=(AxisName="Turn",Scale=1.000000,Key=MouseX)
-+AxisMappings=(AxisName="LookUp",Scale=-1.000000,Key=MouseY)
-+AxisMappings=(AxisName="RotateCarry",Scale=-1.000000,Key=Q)
-+AxisMappings=(AxisName="RotateCarry",Scale=1.000000,Key=E)
-+AxisMappings=(AxisName="CarryDistance",Scale=1.000000,Key=MouseWheelAxis)
-```
 
 Next: [Blueprint and C++ API](BlueprintAPI.md) · [Tuning](Tuning.md) · [Networking and testing](networking.md)
