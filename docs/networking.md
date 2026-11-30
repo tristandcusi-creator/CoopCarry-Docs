@@ -2,6 +2,8 @@
 
 ## Test multiplayer in the packaged demo
 
+If your standalone demo includes `Host Game.bat` and `Join Game.bat`, use those instead of the PowerShell commands below. Leave the host address blank to join from the same PC. If the controls bar shows **X Settings**, press **X** to edit the sofa and shared player settings live. Both players see accepted changes; stale edits to the same setting are rejected. The X panel is not part of the Fab plugin.
+
 Extract `CoopCarry-Demo-Win64.zip` on each Windows PC. Open PowerShell in the folder that contains `CoopCarryLab.exe`. Neither player needs Unreal Editor or the plugin installed.
 
 1. **Host:** start the demo and wait for the map to load. Keep it running.
